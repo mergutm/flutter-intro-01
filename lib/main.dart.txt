@@ -1,0 +1,82 @@
+// 0 O
+// https://rustpad.io/#ZxoMOH
+//
+import 'package:flutter/material.dart';
+
+void main() => runApp(const FormularioApp());
+
+class FormularioApp extends StatelessWidget {
+  const FormularioApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    // MediaQuery
+    return const MaterialApp(home: PantallaClass());
+  }
+}
+
+class PantallaClass extends StatelessWidget {
+  const PantallaClass({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Cálculo de RFC")),
+      body: Padding(
+        padding: EdgeInsets.all(18.0),
+        child: Column(
+          children: [
+            Container(
+              margin: const EdgeInsets.all(10.0),
+              child: Column(
+                children: [
+                  TextField(
+                    //controller: nombreController,
+                    decoration: const InputDecoration(labelText: 'Nombre'),
+                  ),
+                  const SizedBox(height: 20),
+                  TextField(
+                    //controller: apellidoController,
+                    decoration: const InputDecoration(labelText: 'Apellido'),
+                  ),
+                  const SizedBox(height: 20),
+                  TextField(
+                    //controller: edadController,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(labelText: 'Edad'),
+                  ),
+                  const SizedBox(height: 20),
+                  ElevatedButton(
+                    onPressed: () {}, // enviarFormulario,
+                    child: const Text('Enviar'),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 15),
+            Container(
+              margin: const EdgeInsets.all(10.0),
+              child: Column(children: [
+                  Text(
+                    'Nombre completo:',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    nombreCompleto,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+
+
+              ]),
+            ),
+          ],
+        ),
+      ),
+
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        child: Icon(Icons.add),
+      ),
+    );
+  }
+}
